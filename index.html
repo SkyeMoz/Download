@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DropLoot.io — Download</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   ROOT STYLE
+========================= */
+
+:root{
+--bg1:#050509;
+--bg2:#0c0c18;
+--glass:rgba(255,255,255,.06);
+--stroke:rgba(255,255,255,.08);
+--accent:#3ef0ff;
+--accent2:#a855ff;
+--text:#ffffff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+html,body{
+height:100%;
+background:radial-gradient(circle at top,var(--bg2),var(--bg1));
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* =========================
+   PARTICLE CANVAS
+========================= */
+
+#bgCanvas{
+position:fixed;
+inset:0;
+z-index:0;
+}
+
+/* =========================
+   NAV BAR
+========================= */
+
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+z-index:50;
+
+display:flex;
+gap:18px;
+
+padding:10px 20px;
+
+background:var(--glass);
+border:1px solid var(--stroke);
+backdrop-filter:blur(14px);
+border-radius:20px;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+cursor:pointer;
+font-weight:600;
+opacity:.7;
+transition:.25s;
+}
+
+nav button:hover{
+opacity:1;
+color:var(--accent);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+position:relative;
+z-index:5;
+
+height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+flex-direction:column;
+gap:22px;
+}
+
+.appIcon{
+width:120px;
+height:120px;
+
+border-radius:28px;
+
+background:linear-gradient(145deg,#111,#222);
+
+box-shadow:
+0 0 40px rgba(0,255,255,.3);
+
+animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+.title{
+font-size:42px;
+font-weight:800;
+}
+
+.desc{
+max-width:420px;
+opacity:.7;
+}
+
+.launchBtn{
+margin-top:10px;
+
+padding:16px 38px;
+
+font-size:18px;
+font-weight:700;
+
+border-radius:16px;
+
+background:var(--glass);
+border:1px solid var(--stroke);
+
+cursor:pointer;
+
+transition:.25s;
+
+position:relative;
+overflow:hidden;
+}
+
+.launchBtn:hover{
+transform:scale(1.06);
+
+box-shadow:
+0 0 25px var(--accent),
+0 0 50px var(--accent2);
+}
+
+/* =========================
+   VERSION
+========================= */
+
+.versionBox{
+margin-top:18px;
+}
+
+select{
+background:var(--glass);
+border:1px solid var(--stroke);
+padding:12px 16px;
+border-radius:12px;
+color:white;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+position:fixed;
+inset:0;
+
+display:none;
+align-items:center;
+justify-content:center;
+
+background:rgba(0,0,0,.7);
+backdrop-filter:blur(10px);
+
+z-index:100;
+}
+
+.modalCard{
+background:var(--glass);
+border:1px solid var(--stroke);
+padding:28px;
+border-radius:20px;
+
+display:flex;
+flex-direction:column;
+gap:16px;
+}
+
+.platformBtn{
+padding:14px;
+border-radius:14px;
+border:1px solid var(--stroke);
+background:rgba(255,255,255,.05);
+
+cursor:pointer;
+transition:.2s;
+}
+
+.platformBtn:hover{
+background:rgba(255,255,255,.12);
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.loader{
+width:70px;
+height:70px;
+
+border-radius:50%;
+
+border:4px solid rgba(255,255,255,.1);
+border-top:4px solid var(--accent);
+
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+.progressBar{
+width:260px;
+height:12px;
+
+background:#111;
+border-radius:999px;
+
+overflow:hidden;
+}
+
+.progressFill{
+height:100%;
+width:0%;
+
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+padding:120px 20px;
+position:relative;
+z-index:5;
+}
+
+.sectionTitle{
+font-size:28px;
+font-weight:700;
+text-align:center;
+margin-bottom:50px;
+}
+
+/* FEATURES */
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+max-width:900px;
+margin:auto;
+}
+
+.featureCard{
+padding:22px;
+border-radius:18px;
+
+background:var(--glass);
+border:1px solid var(--stroke);
+
+transition:.3s;
+}
+
+.featureCard:hover{
+transform:translateY(-6px);
+}
+
+/* MEDIA */
+
+.mediaGrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+max-width:900px;
+margin:auto;
+}
+
+.mediaItem{
+height:140px;
+border-radius:16px;
+background:#111;
+
+transition:.25s;
+}
+
+.mediaItem:hover{
+transform:scale(1.05);
+}
+
+/* CREATOR */
+
+.creator{
+max-width:500px;
+margin:auto;
+text-align:center;
+
+padding:26px;
+
+border-radius:20px;
+
+background:var(--glass);
+border:1px solid var(--stroke);
+}
+
+/* FOOTER */
+
+footer{
+padding:50px;
+text-align:center;
+opacity:.5;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- NAV -->
+
+<nav>
+
+<button onclick="scrollToSection('home')">Home</button>
+<button onclick="scrollToSection('features')">Features</button>
+<button onclick="scrollToSection('media')">Media</button>
+<button onclick="scrollToSection('creator')">Creator</button>
+
+</nav>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+<div class="appIcon"></div>
+
+<div class="title">
+DropLoot.io
+</div>
+
+<div class="desc">
+Eat. Grow. Dominate. Compete with bots and become the biggest circle.
+</div>
+
+<button class="launchBtn" onclick="openPlatformModal()">
+Launch
+</button>
+
+<div class="versionBox">
+
+<select id="versionSelect">
+<option>Loading versions...</option>
+</select>
+
+</div>
+
+</div>
+
+<!-- FEATURES -->
+
+<section id="features">
+
+<div class="sectionTitle">
+Features
+</div>
+
+<div class="features">
+
+<div class="featureCard">
+Smooth Animations
+</div>
+
+<div class="featureCard">
+Loading System
+</div>
+
+<div class="featureCard">
+Notification UI
+</div>
+
+<div class="featureCard">
+Modern Glass UI
+</div>
+
+<div class="featureCard">
+Responsive Design
+</div>
+
+<div class="featureCard">
+Bot Gameplay
+</div>
+
+</div>
+
+</section>
+
+<!-- MEDIA -->
+
+<section id="media">
+
+<div class="sectionTitle">
+Screenshots
+</div>
+
+<div class="mediaGrid">
+
+<div class="mediaItem"></div>
+<div class="mediaItem"></div>
+<div class="mediaItem"></div>
+
+</div>
+
+</section>
+
+<!-- CREATOR -->
+
+<section id="creator">
+
+<div class="sectionTitle">
+Creator
+</div>
+
+<div class="creator">
+
+<h3>Your Name</h3>
+
+<p>
+Game developer of DropLoot.io.
+Creating smooth modern browser games.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+© DropLoot.io
+</footer>
+
+<!-- PLATFORM MODAL -->
+
+<div class="modal" id="platformModal">
+
+<div class="modalCard">
+
+<h3>Select Platform</h3>
+
+<button class="platformBtn" onclick="startDownload()">
+Android
+</button>
+
+<button class="platformBtn">
+iOS (Coming Soon)
+</button>
+
+</div>
+
+</div>
+
+<!-- LOADING MODAL -->
+
+<div class="modal" id="loadingModal">
+
+<div class="modalCard">
+
+<div class="loader"></div>
+
+<div>
+Preparing download...
+</div>
+
+<div class="progressBar">
+
+<div class="progressFill" id="progressFill"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* =========================
+   SCROLL
+========================= */
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({
+behavior:'smooth'
+});
+}
+
+/* =========================
+   MODAL
+========================= */
+
+function openPlatformModal(){
+document.getElementById("platformModal").style.display="flex";
+}
+
+/* =========================
+   DOWNLOAD SYSTEM
+========================= */
+
+let selectedVersion="/settings/Latest.apk";
+
+async function loadVersions(){
+
+try{
+
+const res=await fetch("/settings/manifest.json");
+
+const data=await res.json();
+
+const select=document.getElementById("versionSelect");
+
+select.innerHTML="";
+
+data.versions.forEach(v=>{
+
+let opt=document.createElement("option");
+
+opt.value="/settings/"+v;
+
+opt.textContent=v;
+
+select.appendChild(opt);
+
+});
+
+select.onchange=()=>{
+selectedVersion=select.value;
+};
+
+}catch{
+
+document.getElementById("versionSelect").innerHTML=
+"<option>Latest.apk</option>";
+
+}
+
+}
+
+loadVersions();
+
+/* DOWNLOAD FLOW */
+
+function startDownload(){
+
+document.getElementById("platformModal").style.display="none";
+
+document.getElementById("loadingModal").style.display="flex";
+
+let progress=0;
+
+let fill=document.getElementById("progressFill");
+
+let interval=setInterval(()=>{
+
+progress+=5;
+
+fill.style.width=progress+"%";
+
+if(progress>=100){
+
+clearInterval(interval);
+
+downloadAPK();
+
+}
+
+},120);
+
+}
+
+function downloadAPK(){
+
+let a=document.createElement("a");
+
+a.href=selectedVersion;
+
+a.download="DropLoot.io.apk";
+
+a.click();
+
+setTimeout(()=>{
+
+document.getElementById("loadingModal").style.display="none";
+
+},1000);
+
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+const canvas=document.getElementById("bgCanvas");
+
+const ctx=canvas.getContext("2d");
+
+function resize(){
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+}
+
+window.addEventListener("resize",resize);
+
+resize();
+
+let particles=[];
+
+for(let i=0;i<60;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2+1,
+dx:(Math.random()-.5)*.2,
+dy:(Math.random()-.5)*.2
+
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+
+p.x+=p.dx;
+p.y+=p.dy;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fillStyle=
+`rgba(0,255,255,.6)`;
+
+ctx.fill();
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+  </html>
